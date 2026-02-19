@@ -1,0 +1,36 @@
+---
+title: ""
+description: |
+  Data from the 2024 International Visitors’ Exit Survey analysed and collected by the National Bureau of Statistics (NBS), reimagined through data storytelling to help promote Tanzania’s tourism industry.
+
+site: distill::distill_website
+output: postcards::jolla
+image: ichilogo.jpg
+
+links:
+  - label: '<i class="fab fa-linkedin"></i> LinkedIn'
+    url: "https://www.linkedin.com/in/christmore-setebe-089b0a172"
+
+  - label: '<i class="fab fa-instagram"></i> Instagram'
+    url: "https://instagram.com/ichidatascience"
+
+  - label: '<i class="fab fa-github"></i> GitHub'
+    url: "https://github.com/ichi-dataprojects"
+
+  - label: '<i class="fab fa-whatsapp"></i> WhatsApp'
+    url: "https://wa.me/255764860790"
+
+  - label: '<i class="fas fa-envelope"></i> Email'
+    url: "mailto:ichidataanalysis@gmail.com"
+---
+
+## 🌍 Welcome to this interactive **data-storytelling platform** presenting insights from **Tanzania’s tourism industry**.
+
+
+
+The datasets used in this platform originate from the **2024 International Visitors’ Exit Survey** analysed and collected by the **National Bureau of Statistics (NBS)**.  
+My contribution is to transform these data into insights via modern visual charts in order to promote tourism awareness, support data-driven understanding, and showcase Tanzania’s tourism potential.
+
+### Start Exploring
+
+Use the **navigation menu above** to move through each chapter and experience the story of Tanzania’s tourism through data.

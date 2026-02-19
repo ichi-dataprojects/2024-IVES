@@ -1,0 +1,81 @@
+name: "The 2024 International Visitors’ Exit Survey Report"
+title: "Tanzania Tourism Industry"
+description: |
+  Tanzania Tourism Industry
+output_dir: "docs"
+
+output:
+  distill::distill_article:
+    theme: ichi-theme.css
+
+# ===================================================
+# ⭐ NAVBAR
+# ===================================================
+navbar:
+
+  left:
+    - icon: fas fa-home
+      text: "Home"
+      href: index.html
+
+    - text: "Chapter One"
+      href: Chapter_One.html
+      menu:
+        - text: "Global Perspective"
+          href: Global_Perspective.html
+        - text: "Tanzania Perspective"
+          href: Tanzania_Perspective.html
+
+    - text: "Chapter Two"
+      href: Chapter_Two.html
+      menu:
+        - text: "Source Market"
+          href: Source_Market.html
+        - text: "Age Group"
+          href: Age_Group.html
+        - text: "Visitor Behavior"
+          href: Visitor_Behavior.html
+
+    - text: "Chapter Three"
+      href: Chapter_Three.html
+      menu:
+        - text: "Visitors Expenditure"
+          href: Visitors_Expenditure.html
+        - text: "Tourism Earnings"
+          href: Tourism_Earnings.html
+
+    - icon: fas fa-user-circle
+      text: "About"
+      href: about.html
+
+  right:
+    - icon: fab fa-github
+      text: "GitHub"
+      href: https://github.com/ichi-dataprojects
+      target: _blank
+
+    - icon: fab fa-linkedin
+      text: "LinkedIn"
+      href: https://www.linkedin.com/in/christmore-setebe-089b0a172
+      target: _blank
+
+    - icon: fab fa-instagram
+      text: "Instagram"
+      href: https://instagram.com/ichidatascience
+      target: _blank
+      
+    - icon: fas fa-envelope
+      text: "Email"
+      href: "mailto:ichidataanalysis@gmail.com?subject=Contact%20from%20Ichi%20Dataviz%20Website"
+      target: _blank
+
+    - icon: fab fa-whatsapp
+      text: "WhatsApp"
+      href: https://wa.me/255764860790?text=Hello%2C%20I%20would%20like%20to%20get%20in%20touch%20with%20you
+      target: _blank
+
+    - icon: fas fa-phone
+      text: "Call"
+      menu:
+        - text: "+255 764 860790"
+        - text: "+255 623 724 474"

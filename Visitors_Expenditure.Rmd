@@ -1,0 +1,343 @@
+---
+title: "Tourism Expenditure"
+description: |
+  Tourists Expenditure is where the real economic story lives.
+
+author:
+  - name: IchiDataviz 
+    url: https://github.com/ichi-dataprojects
+    affiliation: The United Republic of Tanzania National Bureau of Statistics
+    affiliation_url: https://www.nbs.go.tz/uploads/statistics/documents/en-1757664077-The%202024%20International%20Visitors'%20Exit%20Survey%20Report.pdf
+
+date: "`r Sys.Date()`"
+
+output:
+  distill::distill_article:
+    toc: true
+    toc_depth: 3
+---
+
+> **Average Expenditure by Tourism Activity and Tour Arrangement — Key Highlights**
+>
+> Across all travel parties, **package tour visitors consistently spent more** than non-package travellers, and activity-wise, **hunting (USD 909)** and **wildlife safaris (USD 586)** showed the highest daily spending, whereas **medical tourism recorded the lowest average expenditure at USD 31** per person per night.
+
+
+
+
+```{r, echo=FALSE, fig.width=13, fig.height=12}
+
+
+## Table 2.14: Average Expenditure by Activity and Tour Arrangements
+
+
+
+
+# ============================================================
+# ADVANCED DATA VISUALIZATION
+# Average Expenditure by Tourism Activity and Tour Arrangements
+# (USD)
+#
+# Visualization: Chris John | Ichi Dataviz
+# ============================================================
+
+# -------------------------------
+# 1. Load required libraries
+# -------------------------------
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+library(scales)
+
+# ============================================================
+# ⭐ BACKGROUND COLOR CUSTOMIZATION (NEW SECTION)
+# 👉 Change colors here anytime
+# ============================================================
+
+plot_background_color  <- "#FEFEFA"   # entire plot background (current = gray)
+panel_background_color <- "#FEFEFA"   # area behind bars
+
+# -------------------------------
+# 2. Prepare the data (USD)
+# -------------------------------
+activity_expenditure <- data.frame(
+  Activity = c(
+    "Academic / Scientific",
+    "Beach Tourism",
+    "Bird Watching",
+    "Business",
+    "Conference Tourism",
+    "Cultural Tourism",
+    "Hunting",
+    "Medical Treatment",
+    "Mountain Climbing",
+    "Shopping",
+    "Visiting Friends and Relatives",
+    "Wildlife Safaris",
+    "Other"
+  ),
+  Non_Package_USD = c(
+    428.8, 120.3, 244.7, 134.5, 211.8, 128.3,
+    11.1, 31.0, 268.2, 365.0, 94.8, 212.5, 118.8
+  ),
+  Package_USD = c(
+    162.0, 239.0, 536.0, 565.0, 366.0, 477.0,
+    909.0, 98.0, 410.0, 365.0, 212.0, 586.0, 448.0
+  ),
+  Overall_USD = c(
+    295.4, 179.6, 390.3, 349.8, 288.9, 302.7,
+    460.1, 64.5, 339.1, 365.0, 153.4, 399.2, 283.4
+  )
+)
+
+# -------------------------------
+# 3. Transform to long format
+# -------------------------------
+data_long <- activity_expenditure %>%
+  pivot_longer(
+    cols = c(Non_Package_USD, Package_USD),
+    names_to = "Arrangement",
+    values_to = "Expenditure_USD"
+  ) %>%
+  mutate(
+    Arrangement = ifelse(
+      Arrangement == "Non_Package_USD",
+      "Non-package",
+      "Package"
+    )
+  )
+
+# -------------------------------
+# 4. Order activities by overall expenditure
+# -------------------------------
+data_long$Activity <- factor(
+  data_long$Activity,
+  levels = activity_expenditure %>%
+    arrange(Overall_USD) %>%
+    pull(Activity)
+)
+
+# -------------------------------
+# 5. Create advanced visualization
+# -------------------------------
+ggplot(
+  data_long,
+  aes(x = Expenditure_USD, y = Activity, fill = Arrangement)
+) +
+  
+  geom_col(
+    position = position_dodge(width = 0.75),
+    width = 0.65,
+    color = "white",
+    linewidth = 0.25
+  ) +
+  
+  geom_text(
+    aes(label = paste0("$", round(Expenditure_USD, 0))),
+    position = position_dodge(width = 0.75),
+    hjust = -0.15,
+    size = 3.3,
+    fontface = "bold",
+    color = "#1a1a1a"
+  ) +
+  
+  scale_fill_manual(
+    values = c(
+      "Package" = "#1D3557",
+      "Non-package" = "#457B9D"
+    )
+  ) +
+  
+  scale_x_continuous(
+    labels = label_dollar(prefix = "$"),
+    expand = expansion(mult = c(0, 0.18)),
+    breaks = seq(0, 1000, 100)
+  ) +
+  
+  labs(
+    title = "Average Expenditure by Tourism Activity and Tour Arrangement",
+    subtitle = paste0(
+      "Earnings per Tourist by Activity (USD)\n",
+      "Note: Package tourists generally exhibit higher average expenditure, particularly in hunting, wildlife safaris, and business-related activities."
+    ),
+    x = "Average Expenditure per Tourist (USD)",
+    y = NULL,
+    fill = "Tour Arrangement",
+    caption = "Source: Tourism Survey Data. | Visualization: Ichi Dataviz."
+  ) +
+  
+  theme_minimal(base_size = 14) +
+  
+  theme(
+    # ⭐ BACKGROUND CONTROL (NEW)
+    plot.background  = element_rect(fill = plot_background_color,  color = NA),
+    panel.background = element_rect(fill = panel_background_color, color = NA),
+
+    plot.title = element_text(
+      face = "bold",
+      size = 18,
+      color = "#1a1a1a"
+    ),
+    plot.subtitle = element_text(
+      size = 12,
+      color = "grey35",
+      margin = margin(b = 12)
+    ),
+    plot.caption = element_text(
+      size = 9,
+      color = "grey50",
+      hjust = 0,
+      margin = margin(t = 18)
+    ),
+    axis.text.y = element_text(
+      face = "bold",
+      size = 10,
+      color = "black"
+    ),
+    axis.text.x = element_text(size = 11),
+    legend.position = "top",
+    legend.justification = "left",
+    legend.title = element_text(face = "bold"),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank(),
+    plot.margin = margin(25, 40, 25, 25)
+  )
+
+# -------------------------------
+# 6. Save for publication (optional)
+# -------------------------------
+# ggsave(
+#   "Average_Expenditure_By_Activity_Tour_Arrangement_USD.png",
+#   width = 12,
+#   height = 9,
+#   dpi = 300
+# )
+
+
+```
+
+
+
+```{r, echo=FALSE, fig.width=13, fig.height=12}
+### Table 2.15: Average Expenditure of the Top 15 Source Markets by Tour Arrangements, URT
+
+# ============================================================
+# ⭐ BACKGROUND COLOR CUSTOMIZATION (GLOBAL CONTROL)
+# ============================================================
+plot_background_color  <- "#FEFEFA"
+panel_background_color <- "#FEFEFA"
+
+# ============================================================
+# LOAD LIBRARIES
+# ============================================================
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+library(scales)
+library(ggimage)
+library(countrycode)
+
+# ============================================================
+# DATA
+# ============================================================
+expenditure_urt <- data.frame(
+  Country = c(
+    "United States of America","Italy","Kenya","France",
+    "United Kingdom","Spain","Germany","Burundi",
+    "Zambia","South Africa","China","DRC",
+    "Zimbabwe","Australia","Canada"
+  ),
+  Non_Package = c(234,109,94,198,134,154,162,111,249,146,323,88,145,110,294),
+  Package = c(456,496,198,489,356,335,304,347,316,248,746,82,319,575,556),
+  Overall = c(345,264,133,295,178,214,191,150,271,171,492,86,180,226,346)
+)
+
+# ============================================================
+# ⭐ ADD FLAGS
+# ============================================================
+expenditure_urt$iso2 <- countrycode(
+  expenditure_urt$Country,
+  origin="country.name",
+  destination="iso2c"
+)
+
+expenditure_urt$iso2[expenditure_urt$Country=="DRC"] <- "cd"
+
+expenditure_urt$flag <- paste0(
+  "https://flagcdn.com/w40/",
+  tolower(expenditure_urt$iso2),
+  ".png"
+)
+
+# ============================================================
+# LONG FORMAT
+# ============================================================
+data_long <- expenditure_urt %>%
+  pivot_longer(cols=c(Non_Package,Package),
+               names_to="Arrangement",
+               values_to="Expenditure") %>%
+  mutate(Arrangement=ifelse(Arrangement=="Non_Package","Non-package","Package"))
+
+data_long$Country <- factor(
+  data_long$Country,
+  levels=expenditure_urt %>% arrange(Overall) %>% pull(Country)
+)
+
+# ============================================================
+# PLOT
+# ============================================================
+ggplot(data_long,aes(x=Expenditure,y=Country,fill=Arrangement))+
+
+  geom_col(position=position_dodge(width=0.75),width=0.65,
+           color="white",linewidth=0.25)+
+
+  # ⭐ VALUE LABELS WITH $ RESTORED
+  geom_text(aes(label=paste0("$",Expenditure)),
+            position=position_dodge(width=0.75),
+            hjust=-0.15,size=3.4,fontface="bold",color="#1a1a1a")+
+
+  # ⭐ FLAGS
+  geom_image(
+    data=expenditure_urt,
+    aes(x=-40,y=Country,image=flag),
+    inherit.aes=FALSE,
+    size=0.06
+  )+
+
+  scale_fill_manual(values=c("Package"="#1D3557","Non-package"="#457B9D"))+
+
+  scale_x_continuous(
+    expand=expansion(mult=c(0.12,0.15)),
+    breaks=seq(0,800,100)
+  )+
+
+  labs(
+    title="Average Tourist Expenditure by Source Market and Tour Arrangement",
+    subtitle=paste0(
+      "United Republic of Tanzania (URT) | Top 15 Source Markets\n",
+      "Note: Package tourists consistently exhibit higher average expenditure across most source markets."
+    ),
+    x="Average Expenditure per Tourist (USD)",
+    y=NULL,
+    fill="Tour Arrangement",
+    caption="Source: The 2024 International Visitors' Exit Survey Report. | Visualization: Ichi Dataviz."
+  )+
+
+  theme_minimal(base_size=14)+
+  theme(
+    plot.background=element_rect(fill=plot_background_color,color=NA),
+    panel.background=element_rect(fill=panel_background_color,color=NA),
+    plot.title=element_text(face="bold",size=18,color="#1a1a1a"),
+    plot.subtitle=element_text(size=12,color="grey35",margin=margin(b=12)),
+    plot.caption=element_text(size=9,color="grey50",hjust=0,margin=margin(t=18)),
+    axis.text.y=element_text(face="bold",size=10,color="black"),
+    axis.text.x=element_text(size=11),
+    legend.position="top",
+    legend.justification="left",
+    legend.title=element_text(face="bold"),
+    panel.grid.major.y=element_blank(),
+    panel.grid.minor=element_blank(),
+    plot.margin=margin(25,35,25,60)
+  )
+
+```
+

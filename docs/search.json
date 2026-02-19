@@ -1,0 +1,118 @@
+{
+  "articles": [
+    {
+      "path": "about.html",
+      "title": "TANZANIA TOURISM INDUSTRY",
+      "author": [],
+      "contents": "\r\nTanzania Tourism Profile\r\nTanzania, located in East Africa, is widely recognized for its rich natural beauty, diverse wildlife, and strong cultural heritage. From the majestic Mount Kilimanjaro to the vast plains of the Serengeti and the white sandy shores of Zanzibar, the country offers unforgettable experiences for travelers interested in adventure, nature, and cultural discovery.\r\nGeographical Features\r\nTanzania’s landscapes range from high mountain peaks and volcanic craters to wide savannahs and coastal islands. Iconic places such as Mount Kilimanjaro, the Serengeti ecosystem, Ngorongoro Crater, and the Selous Game Reserve highlight the country’s environmental diversity, while Zanzibar’s coastline attracts visitors with its beaches, spice farms, and historic Stone Town.\r\nWildlife and Safaris\r\nThe country is well known for its safari experiences, giving visitors the chance to see wildlife in natural habitats, including the famous “Big Five.” The Serengeti hosts the Great Migration, where large herds of wildebeest and zebras move across the plains each year, alongside other popular parks such as Tarangire, Lake Manyara, and Ruaha.\r\nCultural Diversity\r\nTanzania’s culture reflects the traditions of more than 120 ethnic groups. Travelers can encounter the vibrant Maasai culture, known for colorful attire and traditional lifestyles, as well as Swahili coastal traditions influenced by centuries of trade, blending African, Arab, and Indian heritage in cities like Dar es Salaam and Zanzibar.\r\nAdventure Tourism\r\nFor those seeking adventure, Tanzania offers a wide range of activities, including climbing Mount Kilimanjaro, hiking through national parks, hot air balloon safaris, bird watching, and chimpanzee trekking in the forests of Gombe Stream and Mahale Mountains National Parks.\r\nMarine Tourism\r\nAlong the Indian Ocean, Tanzania provides excellent opportunities for marine exploration. Coral reefs around islands such as Mafia Island and Mnemba Atoll attract snorkelers and divers, while the waters around Zanzibar are ideal for sailing, kiteboarding, and deep-sea fishing.\r\nInfrastructure and Hospitality\r\nOver time, Tanzania has improved its tourism facilities, offering accommodations that range from luxury safari lodges to boutique coastal hotels. Combined with warm hospitality and welcoming communities, visitors can enjoy comfortable stays that enhance their overall travel experience.\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-02-19T21:58:39+03:00"
+    },
+    {
+      "path": "Age_Group.html",
+      "title": "Age Group",
+      "description": "Most travelers were young and energetic adults aged 25 to 44, bringing vibrancy and curiosity to their journeys, while visitors aged 45 to 64 added experience and a strong passion for meaningful travel.\n",
+      "author": [
+        {
+          "name": "IchiDataviz",
+          "url": "https://github.com/ichi-dataprojects"
+        }
+      ],
+      "date": "`r Sys.Date()`",
+      "contents": "\r\n\r\nContents\r\nKey Insight: Age Group and Tour Arrangement\r\nGender Patterns in Visitor Purpose\r\n\r\nKey Insight: Age Group and Tour Arrangement\r\nMost visitors across all age groups preferred package tour arrangements in both the United Republic of Tanzania and Zanzibar.\r\nHowever, visitors aged 25–44 years traveling to the United Republic of Tanzania mainly chose non-package tours, while the majority of senior citizens showed a stronger preference for package travel.\r\n\r\n\r\n\r\nGender Patterns in Visitor Purpose\r\n\r\nKey Insight\r\nFemale visitors formed a larger share of travelers to the United Republic of Tanzania, while male visitors were more present in business, transit, and academic-related travel.\r\nFemale travelers showed stronger participation in volunteering, leisure and holidays, and visiting friends and relatives (VFR), while in Zanzibar, more than half of all visitors were female and dominated across most travel purposes.\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-02-19T21:58:44+03:00"
+    },
+    {
+      "path": "Global_Perspective.html",
+      "title": "Global Perspective",
+      "description": "Tourism is growing again with stronger travel demand and a renewed focus on sustainable practices that protect destinations, support communities, and shape the future of responsible travel.\n",
+      "author": [
+        {
+          "name": "IchiDataviz",
+          "url": "https://github.com/ichi-dataprojects"
+        }
+      ],
+      "date": "`r Sys.Date()`",
+      "contents": "\r\n🌍 2024: A Powerful Tourism Comeback\r\n1.4 Billion International Arrivals\r\n99% Recovery | 11% Growth from 2023\r\nIn 2024, global tourism almost fully recovered.\r\nThe Middle East led the surge, while Europe, Africa, the Americas, and Asia recorded strong gains supported by better air travel and easier visa processes.\r\n\r\n\r\n\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-02-19T21:58:53+03:00"
+    },
+    {
+      "path": "index.html",
+      "title": "",
+      "description": "Data from the 2024 International Visitors’ Exit Survey analysed and collected by the National Bureau of Statistics (NBS), reimagined through data storytelling to help promote Tanzania’s tourism industry.\n",
+      "author": [],
+      "contents": "\r\n\r\n          \r\n          \r\n          Tanzania Tourism Industry\r\n          \r\n          \r\n          \r\n          \r\n          \r\n          Chapter One\r\n           \r\n          ▾\r\n          \r\n          \r\n          Global Perspective\r\n          Tanzania Perspective\r\n          \r\n          \r\n          \r\n          \r\n          Chapter Two\r\n           \r\n          ▾\r\n          \r\n          \r\n          Source Market\r\n          Age Group\r\n          Visitor Behavior\r\n          \r\n          \r\n          \r\n          \r\n          Chapter Three\r\n           \r\n          ▾\r\n          \r\n          \r\n          Visitors Expenditure\r\n          Tourism Earnings\r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          Call\r\n           \r\n          ▾\r\n          \r\n          \r\n          +255 764 860790\r\n          +255 623 724 474\r\n          \r\n          \r\n          ☰\r\n          \r\n          \r\n      \r\n        \r\n          \r\n            \r\n          \r\n          \r\n            \r\n              \r\n              🌍 Welcome to this interactive\r\n              data-storytelling platform presenting\r\n              insights from Tanzania’s tourism\r\n              industry.\r\n              The datasets used in this platform originate from the\r\n              2024 International Visitors’ Exit Survey\r\n              analysed and collected by the National Bureau of\r\n              Statistics (NBS).\r\n              My contribution is to transform these data into insights\r\n              via modern visual charts in order to promote tourism\r\n              awareness, support data-driven understanding, and showcase\r\n              Tanzania’s tourism potential.\r\n              \r\n              Start Exploring\r\n              Use the navigation menu above to move\r\n              through each chapter and experience the story of\r\n              Tanzania’s tourism through data.\r\n              \r\n              \r\n            \r\n            \r\n              \r\n              🌍 Welcome to this interactive\r\n              data-storytelling platform presenting\r\n              insights from Tanzania’s tourism\r\n              industry.\r\n              The datasets used in this platform originate from the\r\n              2024 International Visitors’ Exit Survey\r\n              analysed and collected by the National Bureau of\r\n              Statistics (NBS).\r\n              My contribution is to transform these data into insights\r\n              via modern visual charts in order to promote tourism\r\n              awareness, support data-driven understanding, and showcase\r\n              Tanzania’s tourism potential.\r\n              \r\n              Start Exploring\r\n              Use the navigation menu above to move\r\n              through each chapter and experience the story of\r\n              Tanzania’s tourism through data.\r\n              \r\n              \r\n            \r\n          \r\n\r\n          \r\n            \r\n              \r\n                  \r\n                    \r\n                       LinkedIn\r\n                    \r\n                  \r\n                \r\n                                \r\n                  \r\n                    \r\n                       Instagram\r\n                    \r\n                  \r\n                \r\n                                \r\n                  \r\n                    \r\n                       GitHub\r\n                    \r\n                  \r\n                \r\n                                \r\n                  \r\n                    \r\n                       WhatsApp\r\n                    \r\n                  \r\n                \r\n                                \r\n                  \r\n                    \r\n                       Email\r\n                    \r\n                  \r\n                \r\n                              \r\n          \r\n\r\n          \r\n            \r\n              \r\n                                \r\n                  \r\n                     LinkedIn\r\n                  \r\n                \r\n                                \r\n                  \r\n                     Instagram\r\n                  \r\n                \r\n                                \r\n                  \r\n                     GitHub\r\n                  \r\n                \r\n                                \r\n                  \r\n                     WhatsApp\r\n                  \r\n                \r\n                                \r\n                  \r\n                     Email\r\n                  \r\n                \r\n                              \r\n            \r\n          \r\n        \r\n      \r\n    \r\n\r\n    \r\n    \r\n    ",
+      "last_modified": "2026-02-19T21:59:02+03:00"
+    },
+    {
+      "path": "Source_Market.html",
+      "title": "Source Markets",
+      "description": "This chapter explores the main tourism source markets, highlighting where visitors come from and how different markets contribute to overall travel demand and growth trends.\n",
+      "author": [
+        {
+          "name": "IchiDataviz",
+          "url": "https://github.com/ichi-dataprojects"
+        }
+      ],
+      "date": "`r Sys.Date()`",
+      "contents": "\r\n\r\nContents\r\nTanzania’s Key Tourism Markets Hold Strong\r\n🌍 Regional Distribution of Visitors to the United Republic of Tanzania [URT]\r\n🌊 Zanzibar’s Leading Source Markets\r\n\r\nTanzania’s Key Tourism Markets Hold Strong\r\nOver 80% of visitors came from the top 15 source markets, led by the United States, Italy, and Kenya, confirming the continued dominance of traditional markets.\r\nNotably, China entered the top 15 for the first time — a breakthrough linked to targeted government promotion efforts, including the launch of the “Amazing Tanzania” documentary in China.\r\n\r\n\r\n\r\n🌍 Regional Distribution of Visitors to the United Republic of Tanzania [URT]\r\nWithin Africa, the United Republic of Tanzania received the majority of its regional visitors from Kenya, Zambia, and Burundi, reflecting strong intra-African travel ties.\r\nBeyond the continent, arrivals were predominantly from the United States of America and Italy, underscoring the country’s sustained appeal in key long-haul markets.\r\n\r\n\r\n\r\n🌊 Zanzibar’s Leading Source Markets\r\nIn Zanzibar, the top 15 source markets accounted for approximately 85% of total arrivals, highlighting a highly concentrated visitor base.\r\nItaly retained its position as the leading market, followed by France, Spain, and the United Kingdom as key contributors to the island’s international tourism demand.\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-02-19T21:59:16+03:00"
+    },
+    {
+      "path": "Tanzania_Perspective.html",
+      "title": "Tanzania’s Perspective",
+      "description": "Tourism in Tanzania has grown strongly, with higher visitor numbers and earnings showing a full recovery beyond pre-pandemic levels and steady growth after COVID-19.\n",
+      "author": [
+        {
+          "name": "IchiDataviz",
+          "url": "https://github.com/ichi-dataprojects"
+        }
+      ],
+      "date": "`r Sys.Date()`",
+      "contents": "\r\nTanzania’s Tourism: A Remarkable Comeback\r\nIn 2024, Tanzania’s tourism earnings surged by 15.7% to USD 3,903.1 million, driven by a rise in international arrivals from 1.81 million to 2.14 million visitors.\r\nThe sector has now surpassed pre-pandemic levels by 40%, accelerating from a pre-COVID average growth of 7% annually to an extraordinary 48% annual growth in the post-pandemic period.\r\n\r\n\r\n\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-02-19T21:59:20+03:00"
+    },
+    {
+      "path": "Tourism_Earnings.html",
+      "title": "Tourism Earnings",
+      "description": "Tourism earnings represent the total foreign exchange generated by international visitors and serve as one of the most important indicators of the sector’s contribution to the national economy.\n",
+      "author": [
+        {
+          "name": "IchiDataviz",
+          "url": "https://github.com/ichi-dataprojects"
+        }
+      ],
+      "date": "`r Sys.Date()`",
+      "contents": "\r\n\r\nContents\r\nTourism Earnings in the United Republic of Tanzania (URT)\r\nTourism Earnings in Zanzibar\r\n\r\nTourism Earnings in the United Republic of Tanzania (URT)\r\nTourism earnings in the United Republic of Tanzania increased by 15.7% to USD 3,903.1 million in 2024, largely driven by rising international arrivals.Leisure and holiday travel dominated the market, contributing about 96.6% of total earnings, while business travel recorded the smallest share.\r\nMost revenue (68.8%) was generated from visitors travelling under package tour arrangements, highlighting the strong role of organized travel in Tanzania’s tourism economy.\r\n\r\n\r\n\r\nTourism Earnings in Zanzibar\r\nTourism earnings in Zanzibar reached USD 997.8 million in 2024, marking a 10.1% increase from USD 906.6 million in 2023, supported by rising tourist arrivals and a longer average stay of 7 nights.Leisure and holiday travel dominated earnings, generating about USD 996.0 million, reflecting Zanzibar’s strong positioning as a leisure destination.\r\nVisitors under package tour arrangements contributed 63.6% of total earnings, indicating the continued importance of organized travel despite a decline from the previous year.\r\n\r\n\r\n\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-02-19T21:59:25+03:00"
+    },
+    {
+      "path": "Visitor_Behavior.html",
+      "title": "Purpose of Visit and Nights Spent",
+      "description": "Travel Patterns and Length of Stay: Understanding Why Visitors Come and How Long They Stay.\n",
+      "author": [
+        {
+          "name": "IchiDataviz",
+          "url": "https://github.com/ichi-dataprojects"
+        }
+      ],
+      "date": "`r Sys.Date()`",
+      "contents": "\r\n\r\nPurpose of Visit — Key Highlights\r\nLeisure and holidays were the main reason for travel to both the United Republic of Tanzania and Zanzibar, followed by visiting friends and relatives. Other visits were mainly for religious, academic, and business purposes.\r\n\r\n\r\n\r\n\r\n\r\nLength of Stay — Key Highlights\r\nIn the United Republic of Tanzania, most visitors stayed between 8 and 14 nights, with holiday makers forming the largest share of longer stays. Visitors who traveled to visit friends and relatives or for business purposes mainly stayed for shorter periods of 4 to 7 nights.\r\n\r\n\r\n\r\n\r\n\r\nLength of Stay in Zanzibar — Key Highlights\r\nIn Zanzibar, most visitors stayed between 8 and 14 nights, followed by those who stayed 15 to 28 nights, reflecting a pattern similar to previous surveys. Visitors within this range mainly traveled for leisure and holidays, as well as for business and visiting friends and relatives.\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-02-19T21:59:33+03:00"
+    },
+    {
+      "path": "Visitors_Expenditure.html",
+      "title": "Tourism Expenditure",
+      "description": "Tourists Expenditure is where the real economic story lives.\n",
+      "author": [
+        {
+          "name": "IchiDataviz",
+          "url": "https://github.com/ichi-dataprojects"
+        }
+      ],
+      "date": "`r Sys.Date()`",
+      "contents": "\r\n\r\nAverage Expenditure by Tourism Activity and Tour Arrangement — Key Highlights\r\nAcross all travel parties, package tour visitors consistently spent more than non-package travellers, and activity-wise, hunting (USD 909) and wildlife safaris (USD 586) showed the highest daily spending, whereas medical tourism recorded the lowest average expenditure at USD 31 per person per night.\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-02-19T21:59:39+03:00"
+    }
+  ],
+  "collections": ["Section A/Section A.json"]
+}

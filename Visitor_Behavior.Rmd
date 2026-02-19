@@ -1,0 +1,488 @@
+---
+title: "Purpose of Visit and Nights Spent"
+description: |
+  Travel Patterns and Length of Stay: Understanding Why Visitors Come and How Long They Stay.
+
+author:
+  - name: IchiDataviz 
+    url: https://github.com/ichi-dataprojects
+    affiliation: The United Republic of Tanzania National Bureau of Statistics
+    affiliation_url: https://www.nbs.go.tz/uploads/statistics/documents/en-1757664077-The%202024%20International%20Visitors'%20Exit%20Survey%20Report.pdf
+
+date: "`r Sys.Date()`"
+
+output:
+  distill::distill_article:
+    toc: true
+    toc_depth: 3
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+
+
+
+> **Purpose of Visit — Key Highlights**
+>
+> Leisure and holidays were the main reason for travel to both the United Republic of Tanzania and Zanzibar, followed by visiting friends and relatives. Other visits were mainly for religious, academic, and business purposes.
+
+
+
+
+```{r, echo=FALSE, fig.width=10, fig.height=12}
+
+## Chart 2.9: Purpose of Visit, United Republic of Tanzania and Zanzibar
+
+
+# ADVANCED TOURISM PURPOSE VISUALIZATION (PRO STYLE)
+# =====================================================
+
+# -------------------------------
+# Step 1: Load required libraries
+# -------------------------------
+library(ggplot2)
+library(dplyr)
+library(scales)
+library(forcats)
+
+# ============================================================
+# ⭐ BACKGROUND COLOR CUSTOMIZATION (NEW SECTION)
+# 👉 Change these anytime
+# ============================================================
+plot_background_color  <- "#FEFEFA"   # overall plot background
+panel_background_color <- "#FEFEFA"   # plotting panel background
+
+# -------------------------------
+# Step 2: Create the dataset
+# -------------------------------
+tourism_data <- data.frame(
+  Region = c(
+    rep("United Republic of Tanzania", 5),
+    rep("Zanzibar", 5)
+  ),
+  Purpose = c(
+    "Leisure and Holidays",
+    "Visiting Friends and Relatives",
+    "Business",
+    "Meetings and Conference",
+    "Other",
+    "Leisure and Holidays",
+    "Visiting Friends and Relatives",
+    "Business",
+    "Meetings and Conference",
+    "Other"
+  ),
+  Percentage = c(
+    74.3, 11.8, 7.3, 1.6, 5.0,
+    91.0, 5.1, 0.6, 0.6, 2.7
+  )
+)
+
+# -------------------------------
+# Step 3: Data preparation
+# -------------------------------
+tourism_data <- tourism_data %>%
+  group_by(Region) %>%
+  mutate(
+    Purpose = fct_reorder(Purpose, Percentage)
+  ) %>%
+  ungroup()
+
+# -------------------------------
+# Step 4: Define professional color palette
+# -------------------------------
+purpose_colors <- c(
+  "Leisure and Holidays" = "#1B9E77",
+  "Visiting Friends and Relatives" = "#7570B3",
+  "Business" = "#D95F02",
+  "Meetings and Conference" = "#E7298A",
+  "Other" = "#66A61E"
+)
+
+# -------------------------------
+# Step 5: Build the visualization
+# -------------------------------
+ggplot(tourism_data,
+       aes(x = Percentage,
+           y = Purpose,
+           fill = Purpose)) +
+  
+  geom_col(width = 0.65, show.legend = FALSE) +
+  
+  geom_text(
+    aes(label = paste0(Percentage, "%")),
+    hjust = -0.05,
+    size = 4,
+    fontface = "bold",
+    color = "black"
+  ) +
+  
+  facet_wrap(~ Region, scales = "free_y") +
+  
+  scale_fill_manual(values = purpose_colors) +
+  
+  scale_x_continuous(
+    limits = c(0, 100),
+    expand = expansion(mult = c(0, 0.1)),
+    labels = percent_format(scale = 1)
+  ) +
+  
+  labs(
+    title = "Purpose of Tourist Visits by Region",
+    subtitle = "Comparative Distribution of Travel Motives (%)",
+    x = "Percentage of Visitors",
+    y = NULL,
+    caption = "Source: Tourism Survey Data"
+  ) +
+  
+  theme_minimal(base_size = 14) +
+  
+  theme(
+    # ⭐ BACKGROUND CONTROL (NEW — NOTHING ELSE CHANGED)
+    plot.background  = element_rect(fill = plot_background_color,  color = NA),
+    panel.background = element_rect(fill = panel_background_color, color = NA),
+
+    plot.title = element_text(
+      face = "bold",
+      size = 18,
+      hjust = 0
+    ),
+    plot.subtitle = element_text(
+      size = 13,
+      color = "grey30"
+    ),
+    strip.text = element_text(
+      face = "bold",
+      size = 13
+    ),
+    axis.text.y = element_text(size = 12),
+    axis.text.x = element_text(size = 11),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank(),
+    plot.caption = element_text(
+      size = 10,
+      color = "grey40",
+      hjust = 0
+    )
+  )
+
+# -------------------------------
+# Step 6 (Optional): Export plot
+# -------------------------------
+# ggsave(
+#   filename = "tourism_purpose_by_region.png",
+#   width = 10,
+#   height = 6,
+#   dpi = 300
+# )
+
+```
+
+
+
+
+
+> **Length of Stay — Key Highlights**
+>
+> In the United Republic of Tanzania, most visitors stayed between 8 and 14 nights, with holiday makers forming the largest share of longer stays. Visitors who traveled to visit friends and relatives or for business purposes mainly stayed for shorter periods of 4 to 7 nights.
+
+
+
+```{r, echo=FALSE, fig.width=11, fig.height=12}
+# =====================================================
+# ELITE STORY-DRIVEN HEATMAP: URT DURATION OF STAY
+# (VISIBILITY-OPTIMIZED | BUG-FIXED VERSION)
+# =====================================================
+
+# -------------------------------
+# 1. Load Libraries
+# -------------------------------
+library(ggplot2)
+library(dplyr)
+library(scales)
+library(ggtext)
+library(shadowtext)
+
+# =====================================================
+# ⭐ BACKGROUND COLOR CUSTOMIZATION (NEW)
+# 👉 Change anytime
+# =====================================================
+plot_background_color  <- "#FEFEFA"
+panel_background_color <- "#FEFEFA"
+
+# -------------------------------
+# 2. Dataset
+# -------------------------------
+nights_data <- data.frame(
+  Year = rep(2020:2024, each = 6),
+  Nights_Spent = rep(
+    c("1–3 nights","4–7 nights","8–14 nights",
+      "15–28 nights","29–91 nights","92–360 nights"),
+    times = 5
+  ),
+  Percent = c(
+    7.1,13.1,51.3,25.3,22.0,0,
+    6.1,9.0,48.9,34.2,13.0,0,
+    5.0,17.2,48.6,26.6,21.0,0,
+    3.0,17.8,55.7,21.6,17.0,0,
+    3.9,31.5,43.0,13.0,8.5,0
+  )
+)
+
+# -------------------------------
+# 3. Intelligent Label & Color Logic
+# -------------------------------
+nights_data <- nights_data %>%
+  mutate(
+    Nights_Spent = factor(
+      Nights_Spent,
+      levels = rev(c(
+        "1–3 nights","4–7 nights","8–14 nights",
+        "15–28 nights","29–91 nights","92–360 nights"
+      ))
+    ),
+    
+    show_label = Percent >= 4,
+    
+    label_color = ifelse(Percent >= 30, "white", "black"),
+    halo_color  = ifelse(Percent >= 30, "black", "white"),
+    
+    tile_alpha = case_when(
+      Nights_Spent == "8–14 nights" ~ 1,
+      Percent >= 15 ~ 0.9,
+      TRUE ~ 0.7
+    )
+  )
+
+# -------------------------------
+# 4. Build Optimized Heatmap
+# -------------------------------
+ggplot(nights_data, aes(x = Year, y = Nights_Spent, fill = Percent)) +
+  
+  geom_tile(
+    aes(alpha = tile_alpha),
+    color = "white",
+    linewidth = 0.7
+  ) +
+  
+  geom_shadowtext(
+    aes(
+      label = ifelse(show_label, paste0(Percent, "%"), ""),
+      color = label_color,
+      bg.colour = halo_color
+    ),
+    bg.r = 0.12,
+    size = 4,
+    fontface = "bold"
+  ) +
+  
+  scale_fill_viridis_c(
+    option = "magma",
+    direction = -1,
+    begin = 0.15,
+    end   = 0.85,
+    labels = label_number(suffix = "%"),
+    name = "Visitor Share"
+  ) +
+  
+  scale_color_identity() +
+  scale_alpha_identity() +
+  
+  scale_x_continuous(breaks = 2020:2024, position = "top") +
+  
+  labs(
+    title = "<b>The Shortening Safari:</b> Evolution of Visitor Stays",
+    subtitle = "Medium-length stays (<b>8–14 nights</b>) remain dominant, while long-duration visits continue to decline.",
+    x = NULL,
+    y = NULL,
+    caption = "Source: URT Tourism Statistics | Analysis & Visualization: Ichi Dataviz"
+  ) +
+  
+  theme_minimal(base_size = 14) +
+  theme(
+    # ⭐ NEW — BACKGROUND CONTROL
+    plot.background  = element_rect(fill = plot_background_color,  color = NA),
+    panel.background = element_rect(fill = panel_background_color, color = NA),
+
+    plot.title = element_markdown(size = 24, face = "bold"),
+    plot.subtitle = element_markdown(size = 13, color = "grey30", lineheight = 1.35),
+    panel.grid = element_blank(),
+    axis.text.y = element_text(face = "bold"),
+    axis.text.x = element_text(face = "bold", size = 12),
+    legend.position = "bottom",
+    legend.key.width = unit(2.2, "cm"),
+    plot.margin = margin(20, 20, 20, 20)
+  )
+
+# -------------------------------
+# Optional: Save Output
+# -------------------------------
+# ggsave(
+#   "URT_Visitors_Proportion_by_Nights_Spent_Elite.png",
+#   width = 11,
+#   height = 6.5,
+#   dpi = 320
+# )
+
+```
+
+
+> **Length of Stay in Zanzibar — Key Highlights**
+>
+> In Zanzibar, most visitors stayed between 8 and 14 nights, followed by those who stayed 15 to 28 nights, reflecting a pattern similar to previous surveys. Visitors within this range mainly traveled for leisure and holidays, as well as for business and visiting friends and relatives.
+
+
+
+
+
+```{r, echo=FALSE, fig.width=11, fig.height=12}
+
+## Chart 2.17: Visitors Proportion by Night Spent, Zanzibar
+
+# =====================================================
+# ELITE STORY-DRIVEN HEATMAP
+# Visitors Proportion by Nights Spent, Zanzibar
+# =====================================================
+
+# -------------------------------
+# 1. Load libraries
+# -------------------------------
+library(ggplot2)
+library(dplyr)
+library(scales)
+library(ggtext)
+library(shadowtext)
+
+# =====================================================
+# ⭐ BACKGROUND COLOR CUSTOMIZATION (NEW SECTION)
+# 👉 Change these anytime
+# =====================================================
+plot_background_color  <- "#FEFEFA"   # overall plot background
+panel_background_color <- "#FEFEFA"   # plotting area background
+
+# -------------------------------
+# 2. Dataset
+# -------------------------------
+zanzibar_nights <- data.frame(
+  Year = rep(2020:2024, each = 6),
+  Nights_Spent = rep(
+    c("1–3 nights","4–7 nights","8–14 nights",
+      "15–28 nights","29–91 nights","92–360 nights"),
+    times = 5
+  ),
+  Percent = c(
+    # 2020
+    22.0, 13.1, 51.3, 25.3, 7.1, 0,
+    # 2021
+    13.0, 9.0, 48.9, 34.2, 6.1, 0,
+    # 2022
+    21.0, 17.2, 48.6, 26.6, 5.0, 0,
+    # 2023
+    17.0, 17.8, 55.7, 21.6, 3.0, 0,
+    # 2024
+    14.0, 15.5, 55.3, 24.3, 3.4, 0
+  )
+)
+
+# -------------------------------
+# 3. Intelligent visual logic
+# -------------------------------
+zanzibar_nights <- zanzibar_nights %>%
+  mutate(
+    Nights_Spent = factor(
+      Nights_Spent,
+      levels = rev(c(
+        "1–3 nights","4–7 nights","8–14 nights",
+        "15–28 nights","29–91 nights","92–360 nights"
+      ))
+    ),
+    
+    show_label = Percent >= 4,
+    label_color = ifelse(Percent >= 35, "white", "black"),
+    halo_color  = ifelse(Percent >= 35, "black", "white"),
+    
+    tile_alpha = case_when(
+      Nights_Spent == "8–14 nights" ~ 1,
+      Percent >= 20 ~ 0.9,
+      Percent > 0   ~ 0.75,
+      TRUE ~ 0.4
+    )
+  )
+
+# -------------------------------
+# 4. Build ELITE heatmap
+# -------------------------------
+ggplot(zanzibar_nights,
+       aes(x = Year, y = Nights_Spent, fill = Percent)) +
+  
+  geom_tile(
+    aes(alpha = tile_alpha),
+    color = "white",
+    linewidth = 0.7
+  ) +
+  
+  geom_shadowtext(
+    aes(
+      label = ifelse(show_label, paste0(Percent, "%"), ""),
+      color = label_color,
+      bg.colour = halo_color
+    ),
+    size = 4,
+    fontface = "bold",
+    bg.r = 0.12
+  ) +
+  
+  scale_fill_viridis_c(
+    option = "mako",
+    direction = -1,
+    begin = 0.15,
+    end   = 0.9,
+    labels = label_number(suffix = "%"),
+    name = "Visitor Share"
+  ) +
+  
+  scale_color_identity() +
+  scale_alpha_identity() +
+  
+  scale_x_continuous(breaks = 2020:2024, position = "top") +
+  
+  labs(
+    title = "<b>How Long Visitors Stay in Zanzibar</b>",
+    subtitle = "Medium-length stays (<b>8–14 nights</b>) consistently dominate, reflecting Zanzibar’s leisure-oriented tourism profile.",
+    x = NULL,
+    y = NULL,
+    caption = "Source: Zanzibar Tourism Statistics | Analysis & Visualization: Ichi Dataviz"
+  ) +
+  
+  theme_minimal(base_size = 14) +
+  theme(
+    # ⭐ BACKGROUND CONTROL (NEW — NOTHING ELSE CHANGED)
+    plot.background  = element_rect(fill = plot_background_color,  color = NA),
+    panel.background = element_rect(fill = panel_background_color, color = NA),
+
+    plot.title = element_markdown(size = 24, face = "bold"),
+    plot.subtitle = element_markdown(size = 13, color = "grey30", lineheight = 1.35),
+    panel.grid = element_blank(),
+    axis.text.y = element_text(face = "bold"),
+    axis.text.x = element_text(face = "bold", size = 12),
+    legend.position = "bottom",
+    legend.key.width = unit(2.2, "cm"),
+    plot.margin = margin(20, 20, 20, 20)
+  )
+
+# -------------------------------
+# Optional: Save output
+# -------------------------------
+# ggsave(
+#   "Zanzibar_Visitors_Proportion_by_Nights_Spent_Elite.png",
+#   width = 11,
+#   height = 6.5,
+#   dpi = 320
+# )
+
+```
+
+

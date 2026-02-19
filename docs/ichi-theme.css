@@ -1,0 +1,120 @@
+/* ===================================================
+   ⭐ GOOGLE FONTS
+   =================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..800;1,400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Text&display=swap');
+
+
+/* ===================================================
+   🌍 MAIN SITE COLORS + TYPOGRAPHY
+   =================================================== */
+
+html {
+  --title-size:      60px;
+  --body-size:       1.06rem;
+
+  /* 🎨 TEXT COLORS */
+  --title-color:     #b31800;
+  --header-color:    #b31800;
+  --body-color:      #b31800;
+
+  /* 🅰️ FONTS */
+  --heading-font:    "Rethink Sans";
+  --body-font:       "Red Hat Text";
+  --navbar-font:     "Rethink Sans";
+}
+
+
+/* ===================================================
+   ⭐ GLOBAL BACKGROUND COLOR CONTROL
+   👉 Change ONLY this color to update entire site
+   =================================================== */
+
+body,
+.distill-article,
+.distill-site-nav,
+.distill-site-header,
+.distill-site-footer {
+  background-color: #FEFEFA;   /* ⭐ CURRENT = GRAY */
+}
+
+
+/* ===================================================
+   🧭 NAVBAR (DISTILL HEADER)
+   =================================================== */
+
+.distill-site-header {
+  --title-size:       18px;
+  --text-color:       black;
+  --hover-color:      white;
+
+  /* ⭐ NAVBAR BACKGROUND */
+  --bkgd-color:       #b3b27e;
+}
+
+
+/* ===================================================
+   📌 FOOTER
+   =================================================== */
+
+.distill-site-footer {
+  --text-color:       rgba(255, 255, 255, 0.8);
+  --text-size:        18px;
+  --bkgd-color:       #0F2E3D;
+}
+
+
+/* ===================================================
+   ⭐ NAVBAR ICON ABOVE LABEL — WORKING DISTILL VERSION
+   =================================================== */
+
+/* Make navbar items vertical */
+.navbar-nav > li > a {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center;
+  line-height: 1.1;
+}
+
+/* Icon above text */
+.navbar-nav > li > a i {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+/* Center navbar group */
+.navbar-nav {
+  align-items: center;
+}
+
+/* Improve spacing between menu items */
+.navbar-nav > li {
+  margin-left: 8px;
+  margin-right: 8px;
+}
+
+
+/* ===================================================
+   ⭐ ONLY ICON ITEMS (HOME + ABOUT) STACK VERTICALLY
+   =================================================== */
+
+/* Target only navbar links that contain icons */
+.navbar-nav > li > a:has(i) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center;
+  line-height: 1.1;
+}
+
+/* Style icon above text */
+.navbar-nav > li > a:has(i) i {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 4px;
+}

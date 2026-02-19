@@ -1,0 +1,198 @@
+---
+title: "Tanzania’s Perspective"
+description: |
+  Tourism in Tanzania has grown strongly, with higher visitor numbers and earnings showing a full recovery beyond pre-pandemic levels and steady growth after COVID-19.
+
+author:
+  - name: IchiDataviz 
+    url: https://github.com/ichi-dataprojects
+    affiliation: The United Republic of Tanzania National Bureau of Statistics
+    affiliation_url: https://www.nbs.go.tz/uploads/statistics/documents/en-1757664077-The%202024%20International%20Visitors'%20Exit%20Survey%20Report.pdf
+date: "`r Sys.Date()`"
+output: distill::distill_article
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+
+
+## Tanzania’s Tourism: A Remarkable Comeback
+
+**In 2024, Tanzania’s tourism earnings surged by 15.7% to USD 3,903.1 million, driven by a rise in international arrivals from 1.81 million to 2.14 million visitors.**  
+
+The sector has now surpassed pre-pandemic levels by **40%**, accelerating from a pre-COVID average growth of **7% annually** to an extraordinary **48% annual growth** in the post-pandemic period.
+
+
+```{r, echo=FALSE, fig.width=10, fig.height=8}
+############################################################################
+## Phase shading with direct labels instead of legend
+############################################################################
+
+# ================================
+# Step 1: Load libraries
+# ================================
+library(ggplot2)
+library(dplyr)
+library(scales)
+library(ggrepel)
+
+# ============================================================
+# ⭐ BACKGROUND COLOR CUSTOMIZATION (NEW SECTION)
+# 👉 Change colors here anytime
+# ============================================================
+
+plot_background_color  <- "#FEFEFA"   # entire plot background (current = gray)
+panel_background_color <- "#FEFEFA"   # plotting panel background
+
+# ================================
+# Step 2: Create the dataset
+# ================================
+tourism_tz <- data.frame(
+  Year = 2015:2024,
+  Tourist_Arrivals = c(
+    1137, 1284, 1327, 1506, 1527,
+    621, 923, 1455, 1808, 2142
+  )
+)
+
+# ================================
+# Step 3: Define phases WITH label positions
+# ================================
+phases <- data.frame(
+  xmin = c(2014.5, 2019.5, 2020.5, 2022.5),
+  xmax = c(2019.5, 2020.5, 2022.5, 2024.5),
+  xmid = c(2017.0, 2020.0, 2021.5, 2023.5),
+  Phase = factor(
+    c(
+      "Pre-COVID Growth",
+      "Pandemic Shock",
+      "Recovery Phase",
+      "Post-Recovery Boom"
+    ),
+    levels = c(
+      "Pre-COVID Growth",
+      "Pandemic Shock",
+      "Recovery Phase",
+      "Post-Recovery Boom"
+    )
+  )
+)
+
+phase_colors <- c(
+  "Pre-COVID Growth"   = "#639CD9",
+  "Pandemic Shock"     = "#B03A2E",
+  "Recovery Phase"     = "#A0937D",
+  "Post-Recovery Boom" = "#29A19C"
+)
+
+# ================================
+# Step 4: Build the visualization
+# ================================
+p <- ggplot(tourism_tz, aes(x = Year, y = Tourist_Arrivals)) +
+  
+  geom_rect(
+    data = phases,
+    aes(xmin = xmin, xmax = xmax, ymin = -Inf, ymax = Inf, fill = Phase),
+    alpha = 0.35,
+    inherit.aes = FALSE
+  ) +
+  
+  geom_text(
+    data = phases,
+    aes(x = xmid, y = 2550, label = Phase),
+    size = 3.2,
+    fontface = "bold",
+    color = "grey30",
+    inherit.aes = FALSE
+  ) +
+  
+  geom_line(color = "#2C3E50", linewidth = 1.4) +
+  geom_point(color = "#2C3E50", size = 3) +
+  
+  geom_point(
+    data = tourism_tz %>% filter(Year == 2020),
+    aes(x = Year, y = Tourist_Arrivals),
+    color = "#B03A2E",
+    size = 4
+  ) +
+  
+  geom_text_repel(
+    data = tourism_tz %>% filter(Year != 2020),
+    aes(label = comma(Tourist_Arrivals)),
+    size = 3.5,
+    nudge_y = 100,
+    segment.color = NA,
+    color = "black"
+  ) +
+  
+  geom_text_repel(
+    data = tourism_tz %>% filter(Year == 2020),
+    aes(label = comma(Tourist_Arrivals)),
+    size = 3.5,
+    nudge_y = 130,
+    nudge_x = 0.10,
+    segment.color = NA,
+    color = "black"
+  ) +
+  
+  annotate(
+    "text",
+    x = 2020,
+    y = 450,
+    label = "COVID-19 pandemic\nhistoric tourism collapse",
+    color = "#B03A2E",
+    size = 3.8,
+    fontface = "italic",
+    hjust = 0.5
+  ) +
+  
+  annotate(
+    "text",
+    x = 2023.3,
+    y = 2322,
+    label = "Highest arrivals\non record",
+    color = "#1E8449",
+    size = 3,
+    fontface = "bold",
+    hjust = 0
+  ) +
+  
+  scale_x_continuous(breaks = 2015:2024) +
+  scale_y_continuous(
+    labels = comma,
+    limits = c(0, 2600),
+    expand = c(0, 0)
+  ) +
+  
+  scale_fill_manual(values = phase_colors) +
+  
+  labs(
+    title = "International Tourist Arrivals in Tanzania (2015–2024)",
+    subtitle = "Tanzania’s tourism fully recovered, expanding faster after COVID than before.",
+    x = "Year",
+    y = "Tourist Arrivals (in Millions)",
+    caption = "Source: Immigration Services Department | Visualization by Ichi Dataviz"
+  ) +
+  
+  theme_minimal(base_size = 14) +
+  theme(
+    # ⭐ BACKGROUND CONTROL (NEW)
+    plot.background  = element_rect(fill = plot_background_color,  color = NA),
+    panel.background = element_rect(fill = panel_background_color, color = NA),
+    
+    plot.title = element_text(face = "bold", size = 18),
+    plot.subtitle = element_text(size = 13, color = "grey40"),
+    legend.position = "none",
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_blank()
+  )
+
+# ================================
+# Step 5: Display plot
+# ================================
+print(p)
+
+```
+

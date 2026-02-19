@@ -1,0 +1,315 @@
+---
+title: "Age Group"
+description: |
+  Most travelers were young and energetic adults aged 25 to 44, bringing vibrancy and curiosity to their journeys, while visitors aged 45 to 64 added experience and a strong passion for meaningful travel.
+
+author:
+  - name: IchiDataviz 
+    url: https://github.com/ichi-dataprojects
+    affiliation: The United Republic of Tanzania National Bureau of Statistics
+    affiliation_url: https://www.nbs.go.tz/uploads/statistics/documents/en-1757664077-The%202024%20International%20Visitors'%20Exit%20Survey%20Report.pdf
+
+date: "`r Sys.Date()`"
+
+output:
+  distill::distill_article:
+    toc: true
+    toc_depth: 3
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+
+
+## Key Insight: Age Group and Tour Arrangement
+
+Most visitors across all age groups preferred **package tour arrangements** in both the United Republic of Tanzania and Zanzibar.  
+However, visitors aged **25–44 years** traveling to the United Republic of Tanzania mainly chose **non-package tours**, while the majority of senior citizens showed a stronger preference for package travel.
+
+
+
+
+```{r, echo=FALSE, fig.width=10, fig.height=9}
+
+
+## Chart 2.6: Age Group by Tour Arrangement
+
+# ================================
+# Step 1: Load libraries
+# ================================
+library(ggplot2)
+library(dplyr)
+library(forcats)
+library(scales)
+
+# ============================================================
+# ⭐ BACKGROUND COLOR CUSTOMIZATION (NEW SECTION)
+# 👉 Change anytime
+# ============================================================
+plot_background_color  <- "#FEFEFA"   # entire plot background
+panel_background_color <- "#FEFEFA"   # plotting panel background
+
+# ================================
+# Step 2: Create dataset
+# ================================
+raw_data <- data.frame(
+  Age = c(
+    "Below 18","18–24","25–44","45–64","65 and Above",
+    "Below 18","18–24","25–44","45–64","65 and Above",
+    "Below 18","18–24","25–44","45–64","65 and Above",
+    "Below 18","18–24","25–44","45–64","65 and Above"
+  ),
+  Percentage = c(
+    43.8,47.7,53.0,38.5,14.4,
+    56.2,52.3,47.0,61.5,85.6,
+    34.3,43.3,42.1,32.5,22.1,
+    65.7,56.7,57.9,67.5,77.9
+  ),
+  Region = c(
+    rep("United Republic of Tanzania", 10),
+    rep("Zanzibar", 10)
+  ),
+  Tour_arrangement = c(
+    rep("Non-package", 5),
+    rep("Package", 5),
+    rep("Non-package", 5),
+    rep("Package", 5)
+  )
+)
+
+# ================================
+# Step 3: Factor ordering
+# ================================
+raw_data$Age <- factor(
+  raw_data$Age,
+  levels = c("Below 18", "18–24", "25–44", "45–64", "65 and Above")
+)
+
+raw_data$Tour_arrangement <- factor(
+  raw_data$Tour_arrangement,
+  levels = c("Non-package", "Package")
+)
+
+raw_data$Region <- factor(
+  raw_data$Region,
+  levels = c("United Republic of Tanzania", "Zanzibar")
+)
+
+# ================================
+# Step 4: Build visualization
+# ================================
+p <- ggplot(
+  raw_data,
+  aes(x = Age, y = Percentage, fill = Tour_arrangement)
+) +
+  
+  geom_col(
+    position = position_dodge(width = 0.75),
+    width = 0.65
+  ) +
+  
+  geom_text(
+    aes(label = paste0(Percentage, "%")),
+    position = position_dodge(width = 0.75),
+    vjust = -0.25,
+    size = 3,
+    fontface = "bold"
+  ) +
+  
+  facet_wrap(
+    ~ Region,
+    ncol = 1
+  ) +
+  
+  scale_y_continuous(
+    labels = function(x) paste0(x, "%"),
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+  
+  scale_fill_manual(
+    values = c(
+      "Non-package" = "#5DADE2",
+      "Package"     = "#1B4F72"
+    )
+  ) +
+  
+  labs(
+    title = "Tour Arrangement Preference by Age Group",
+    subtitle = "Comparison of package vs non-package visitors across age groups in the United Republic of Tanzania and Zanzibar.",
+    x = "Age Group",
+    y = "Percentage of Visitors",
+    fill = "Tour Arrangement",
+    caption = "Source: Tourism Statistics | Visualization: Ichi Dataviz"
+  ) +
+  
+  theme_minimal(base_size = 14) +
+  theme(
+    # ⭐ BACKGROUND COLOR CONTROL (NEW)
+    plot.background  = element_rect(fill = plot_background_color,  color = NA),
+    panel.background = element_rect(fill = panel_background_color, color = NA),
+
+    plot.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 0, hjust = 0.5),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank(),
+    strip.text = element_text(face = "bold", size = 12),
+    strip.background = element_rect(fill = "grey95", color = NA),
+    legend.position = "top",
+    plot.margin = margin(20, 20, 20, 20)
+  )
+
+print(p)
+
+```
+
+
+
+## Gender Patterns in Visitor Purpose
+
+> **Key Insight**
+>
+> Female visitors formed a larger share of travelers to the United Republic of Tanzania, while male visitors were more present in business, transit, and academic-related travel.  
+> Female travelers showed stronger participation in volunteering, leisure and holidays, and visiting friends and relatives (VFR), while in Zanzibar, more than half of all visitors were female and dominated across most travel purposes.
+
+
+
+
+
+```{r, echo=FALSE, fig.width=11, fig.height=12}
+################################## no NA replaced by Transit 
+
+# ================================
+# Step 1: Load libraries
+# ================================
+library(ggplot2)
+library(dplyr)
+library(forcats)
+library(scales)
+
+# ============================================================
+# ⭐ BACKGROUND COLOR CUSTOMIZATION (NEW SECTION)
+# 👉 Change anytime
+# ============================================================
+plot_background_color  <- "#FEFEFA"   # full plot background
+panel_background_color <- "#FEFEFA"   # plotting panel background
+
+# ================================
+# Step 2: Create combined dataset
+# ================================
+raw_data <- data.frame(
+  Region = c(
+    rep("United Republic of Tanzania", 22),
+    rep("Zanzibar", 20)
+  ),
+  Gender = c(
+    rep(c("Female","Male"), each = 11),
+    rep(c("Female","Male"), each = 10)
+  ),
+  Purpose = c(
+    "Business","Transit","Scientific and academic","Other","Religion",
+    "Meetings and conference","Medical treatment",
+    "Visiting friends and relatives","Leisure and holidays",
+    "Volunteering","Overall",
+    "Business","Transit","Scientific and academic","Other","Religion",
+    "Meetings and conference","Medical treatment",
+    "Visiting friends and relatives","Leisure and holidays",
+    "Volunteering","Overall",
+    "Business","Meetings and conference","Visiting friends and relatives",
+    "Leisure and holidays","Religion","Other",
+    "Scientific and academic","Medical treatment","Volunteering","Overall",
+    "Business","Meetings and conference","Visiting friends and relatives",
+    "Leisure and holidays","Religion","Other",
+    "Scientific and academic","Medical treatment","Volunteering","Overall"
+  ),
+  Percentage = c(
+    20.2,28.3,37.1,38.8,39.2,40.3,45.9,51.5,54.7,69.7,51.2,
+    79.8,71.7,62.9,61.3,60.8,59.7,54.1,48.5,45.3,30.3,48.8,
+    36.6,51.3,54.7,55.1,57.1,60.0,61.5,66.7,68.4,55.3,
+    63.4,48.7,45.3,44.9,42.9,40.0,38.5,33.3,31.6,44.7
+  )
+)
+
+# ================================
+# Step 3: Prepare diverging values
+# ================================
+plot_data <- raw_data %>%
+  mutate(
+    value = ifelse(Gender == "Male", -Percentage, Percentage)
+  )
+
+# ================================
+# Step 4: EXPLICIT purpose ordering
+# ================================
+purpose_levels <- c(
+  "Business","Transit","Scientific and academic","Meetings and conference",
+  "Medical treatment","Religion","Visiting friends and relatives",
+  "Leisure and holidays","Volunteering","Other","Overall"
+)
+
+plot_data$Purpose <- factor(plot_data$Purpose, levels = purpose_levels)
+
+plot_data$Gender <- factor(plot_data$Gender, levels = c("Male", "Female"))
+
+# ================================
+# Step 5: Build DIVERGING visualization
+# ================================
+p <- ggplot(plot_data, aes(x = value, y = Purpose, fill = Gender)) +
+  
+  geom_col(width = 0.7) +
+  
+  geom_text(
+    aes(
+      label = paste0(Percentage, "%"),
+      hjust = ifelse(Gender == "Male", 1.1, -0.1)
+    ),
+    size = 3,
+    fontface = "bold"
+  ) +
+  
+  facet_wrap(
+    ~ Region,
+    ncol = 1,
+    scales = "free_y"
+  ) +
+  
+  scale_x_continuous(
+    limits = c(-100, 100),
+    labels = function(x) paste0(abs(x), "%")
+  ) +
+  
+  scale_fill_manual(
+    values = c(
+      "Female" = "#E67EAF",
+      "Male"   = "#2E86C1"
+    )
+  ) +
+  
+  labs(
+    title = "Gender Distribution by Purpose of Visit",
+    subtitle = "Diverging comparison of female and male visitors across purposes in the United Republic of Tanzania and Zanzibar.",
+    x = "Percentage of Visitors",
+    y = NULL,
+    fill = "Gender",
+    caption = "Source: Tourism Statistics | Visualization: Ichi Dataviz"
+  ) +
+  
+  theme_minimal(base_size = 14) +
+  theme(
+    # ⭐ BACKGROUND COLOR CONTROL (NEW)
+    plot.background  = element_rect(fill = plot_background_color,  color = NA),
+    panel.background = element_rect(fill = panel_background_color, color = NA),
+
+    plot.title = element_text(face = "bold"),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank(),
+    legend.position = "top",
+    strip.text = element_text(face = "bold"),
+    plot.margin = margin(20, 30, 20, 20)
+  )
+
+print(p)
+
+```
+
